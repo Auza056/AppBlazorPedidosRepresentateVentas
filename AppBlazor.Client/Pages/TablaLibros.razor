@@ -1,0 +1,11 @@
+﻿@page "/pedidos"
+@inject NavigationManager navigationManager
+@inject PedidoService libroService
+<h3>Listado de Pedidos</h3>
+<button @onclick="navegar" class="btn btn-primary">Ver Tabla de Pedidos</button>
+@code {
+    private void navegar()
+    {
+        navigationManager.NavigateTo("/listapedidos");
+    }
+}

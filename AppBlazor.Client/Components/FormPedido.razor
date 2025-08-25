@@ -1,0 +1,40 @@
+﻿@inject NavigationManager navigationManager
+
+<EditForm Model="@oLibroFormCLS" OnInvalidSubmit="@GuardarCambios"></EditForm>
+<DataAnnotationsValidator />
+<div class="mt-3">
+    <label> Id Pedido</label>
+    <InputNumber class="form-control" @bind-Value="oLibroFormCLS.idPedido" />
+    <ValidationMessage For="(() => oLibroFormCLS.idPedido)" />
+</div>
+<div class="mt-3">
+    <label> Estado</label>
+    <InputText class="form-control" @bind-Value="oLibroFormCLS.estado" />
+    <ValidationMessage For="(() => oLibroFormCLS.estado)" />
+</div>
+<div class="mt-3">
+    <label> Fecha</label>
+    <InputDate class="form-control" @bind-Value="oLibroFormCLS.fechaPedido" />
+    <ValidationMessage For="(() => oLibroFormCLS.fechaPedido)" />
+</div>
+<div class="mt-3">
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <button class="btn btn-danger">Regresar</button>
+
+</div>
+
+@code{
+    public PedidoFormCLS oLibroFormCLS { get; set; } = new PedidoFormCLS();
+
+    private void GuardarCambios()
+    {
+        Console.WriteLine("Di click");
+    }
+
+    private void regresar()
+    {
+        Navigation.NavigateTo("/listapedidos");
+    }
+    [Inject]
+    public NavigationManager Navigation { get; set; } = default!;
+}
